@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galahex — Profile</title>
+
+  <!-- Inter font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            inter: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            'bg-main': '#0f172a',
+          },
+          animation: {
+            'fade-in-up': 'fadeInUp 0.6s ease forwards',
+            'pulse-slow': 'pulse 3s infinite',
+            'blink': 'blink 1s step-end infinite',
+          },
+          keyframes: {
+            fadeInUp: {
+              '0%': { opacity: '0', transform: 'translateY(30px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            blink: {
+              '0%, 100%': { opacity: '1' },
+              '50%': { opacity: '0' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0f172a;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+
+    /* Gradient text */
+    .gradient-text {
+      background: linear-gradient(135deg, #8b5cf6, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Gradient button */
+    .gradient-btn {
+      background: linear-gradient(135deg, #7c3aed, #0ea5e9);
+      transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .gradient-btn:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(124, 58, 237, 0.4);
+    }
+
+    /* Navbar link underline */
+    .nav-link {
+      position: relative;
+      transition: color 0.2s;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #8b5cf6, #38bdf8);
+      transition: width 0.25s ease;
+      border-radius: 2px;
+    }
+    .nav-link:hover::after { width: 100%; }
+    .nav-link:hover { color: #38bdf8; }
+
+    /* Grid background pattern */
+    .hero-grid {
+      background-image:
+        linear-gradient(rgba(139, 92, 246, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(139, 92, 246, 0.06) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* Glow orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+    }
+
+    /* Scroll fade-in */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Card hover lift */
+    .card-lift {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(139, 92, 246, 0.2);
+      border-color: rgba(139, 92, 246, 0.5);
+    }
+
+    /* Skill badge hover */
+    .skill-badge {
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+      border: 1px solid rgba(139, 92, 246, 0.2);
+      background: rgba(30, 41, 59, 0.8);
+    }
+    .skill-badge:hover {
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 8px 20px rgba(139, 92, 246, 0.25);
+      background: rgba(124, 58, 237, 0.15);
+      border-color: rgba(139, 92, 246, 0.5);
+    }
+
+    /* Typing cursor */
+    #typing-cursor {
+      display: inline-block;
+      width: 3px;
+      height: 1em;
+      background: #38bdf8;
+      margin-left: 4px;
+      vertical-align: middle;
+      animation: blink 1s step-end infinite;
+    }
+
+    /* Section divider — centered (default) */
+    .section-divider {
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, #7c3aed, #0ea5e9);
+      border-radius: 2px;
+      margin: 0 auto 1rem;
+    }
+
+    /* Section divider — left-aligned */
+    .section-divider-left {
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, #7c3aed, #0ea5e9);
+      border-radius: 2px;
+      margin: 0 0 1rem;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: rgba(124, 58, 237, 0.4); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(124, 58, 237, 0.7); }
+
+    /* Mobile menu */
+    #mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+    #mobile-menu.open { max-height: 300px; }
+
+    /* Tag pill */
+    .tag-pill {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: #7dd3fc;
+      font-size: 0.72rem;
+      padding: 2px 10px;
+      border-radius: 9999px;
+    }
+
+    /* About card */
+    .about-card {
+      background: rgba(30, 41, 59, 0.6);
+      border: 1px solid rgba(139, 92, 246, 0.15);
+      backdrop-filter: blur(8px);
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+    .about-card:hover {
+      border-color: rgba(139, 92, 246, 0.4);
+      box-shadow: 0 8px 30px rgba(139, 92, 246, 0.12);
+    }
+
+    /* Copy feedback */
+    #copy-feedback {
+      transition: opacity 0.3s;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- ===================== NAVBAR ===================== -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <nav class="max-w-7xl mx-auto px-6 lg:px-12 h-16 flex items-center justify-between">
+
+      <!-- Logo -->
+      <a href="#hero" class="text-xl font-bold gradient-text tracking-tight select-none">
+        &lt;Galahex /&gt;
+      </a>
+
+      <!-- Desktop Links -->
+      <ul class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <!-- CTA (desktop) -->
+      <a href="#contact" class="hidden md:inline-flex items-center gap-2 gradient-btn text-white text-sm font-semibold px-5 py-2 rounded-full">
+        <i class="fa-regular fa-envelope text-xs"></i> Contact
+      </a>
+
+      <!-- Hamburger (mobile) -->
+      <button id="hamburger" class="md:hidden text-slate-300 hover:text-white focus:outline-none" aria-label="Open menu">
+        <i id="hamburger-icon" class="fa-solid fa-bars text-xl"></i>
+      </button>
+    </nav>
+
+    <!-- Mobile dropdown -->
+    <div id="mobile-menu" class="md:hidden bg-slate-900/95 backdrop-blur-md border-b border-slate-800">
+      <ul class="flex flex-col px-6 py-4 gap-4 text-sm font-medium text-slate-300">
+        <li><a href="#about" class="mobile-nav-link block hover:text-sky-400 transition-colors">About</a></li>
+        <li><a href="#skills" class="mobile-nav-link block hover:text-sky-400 transition-colors">Skills</a></li>
+        <li><a href="#projects" class="mobile-nav-link block hover:text-sky-400 transition-colors">Projects</a></li>
+        <li><a href="#contact" class="mobile-nav-link block hover:text-sky-400 transition-colors">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+
+  <!-- ===================== HERO ===================== -->
+  <section id="hero" class="relative min-h-0 py-16 flex items-center justify-center hero-grid overflow-hidden pt-16">
+
+    <!-- Glow orbs -->
+    <div class="orb w-72 h-72 bg-violet-600/20 top-20 -left-32"></div>
+    <div class="orb w-64 h-64 bg-sky-500/15 bottom-20 -right-20"></div>
+    <div class="orb w-48 h-48 bg-violet-500/10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+
+    <div class="relative z-10 text-center max-w-4xl mx-auto px-6">
+      <!-- Subtitle badge -->
+      <div class="inline-flex items-center gap-2 bg-violet-500/10 border border-violet-500/25 text-violet-300 text-xs font-medium px-4 py-1.5 rounded-full mb-4">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse-slow"></span>
+        Available for collaboration
+      </div>
+
+      <!-- Typing name -->
+      <h1 class="text-5xl md:text-7xl font-black tracking-tight mb-4">
+        <span class="gradient-text" id="typing-name"></span><span id="typing-cursor"></span>
+      </h1>
+
+      <!-- Role -->
+      <p class="text-lg text-slate-400 font-light mb-3">
+        <span class="text-slate-200 font-medium">Student</span>
+        <span class="text-violet-400 mx-2">/</span>
+        <span class="text-slate-200 font-medium">AI Enthusiast</span>
+      </p>
+
+      <p class="text-slate-500 text-base mb-6 max-w-xl mx-auto leading-relaxed">
+        A developer passionate about AI and web tech. I love learning and building new things.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#projects" class="gradient-btn text-white font-semibold px-8 py-3 rounded-full text-base inline-flex items-center gap-2">
+          <i class="fa-solid fa-rocket text-sm"></i> View Projects
+        </a>
+        <a href="#contact" class="inline-flex items-center gap-2 border border-slate-600 hover:border-sky-400 text-slate-300 hover:text-sky-400 font-semibold px-8 py-3 rounded-full text-base transition-all duration-200">
+          <i class="fa-regular fa-envelope text-sm"></i> Contact
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================== ABOUT + SKILLS ===================== -->
+  <section id="about" class="py-10 px-6 lg:px-12 max-w-7xl mx-auto">
+    <div class="reveal grid lg:grid-cols-2 gap-10">
+
+      <!-- Left: About -->
+      <div>
+        <div class="mb-5">
+          <div class="section-divider-left"></div>
+          <h2 class="text-3xl md:text-4xl font-bold text-white mt-4">About <span class="gradient-text">Me</span></h2>
+          <p class="text-slate-400 mt-2 text-sm">A little bit about me</p>
+        </div>
+
+        <h3 class="text-xl font-bold text-white mb-3">Hi, I'm <span class="gradient-text">Galahex</span>.</h3>
+        <p class="text-slate-400 leading-relaxed mb-3 text-sm">
+          As a student, I'm deeply passionate about AI and web development. I love exploring how artificial intelligence is reshaping the world, and I learn by building projects hands-on.
+        </p>
+        <p class="text-slate-400 leading-relaxed mb-4 text-sm">
+          I enjoy turning ideas into reality through code, always seeking better approaches and growing with every challenge.
+        </p>
+        <a href="#contact" class="inline-flex items-center gap-2 text-sky-400 hover:text-sky-300 font-medium transition-colors text-sm">
+          <i class="fa-solid fa-arrow-right text-sm"></i> Let's talk
+        </a>
+
+        <!-- Info cards 2×2 -->
+        <div class="grid grid-cols-2 gap-3 mt-5">
+          <div class="about-card rounded-2xl p-4 flex flex-col items-center text-center gap-1.5">
+            <div class="w-10 h-10 rounded-xl bg-violet-500/20 flex items-center justify-center">
+              <i class="fa-solid fa-user text-violet-400 text-lg"></i>
+            </div>
+            <p class="text-slate-400 text-xs font-medium uppercase tracking-wider">Age</p>
+            <p class="text-white text-xl font-bold">24<span class="text-slate-400 text-sm font-normal ml-1">yrs</span></p>
+          </div>
+
+          <div class="about-card rounded-2xl p-4 flex flex-col items-center text-center gap-1.5">
+            <div class="w-10 h-10 rounded-xl bg-sky-500/20 flex items-center justify-center">
+              <i class="fa-solid fa-venus-mars text-sky-400 text-lg"></i>
+            </div>
+            <p class="text-slate-400 text-xs font-medium uppercase tracking-wider">Gender</p>
+            <p class="text-white text-xl font-bold">Male</p>
+          </div>
+
+          <div class="about-card rounded-2xl p-4 flex flex-col items-center text-center gap-1.5">
+            <div class="w-10 h-10 rounded-xl bg-violet-500/20 flex items-center justify-center">
+              <i class="fa-solid fa-brain text-violet-400 text-lg"></i>
+            </div>
+            <p class="text-slate-400 text-xs font-medium uppercase tracking-wider">Interest</p>
+            <p class="text-white text-lg font-bold">AI / ML</p>
+          </div>
+
+          <div class="about-card rounded-2xl p-4 flex flex-col items-center text-center gap-1.5">
+            <div class="w-10 h-10 rounded-xl bg-sky-500/20 flex items-center justify-center">
+              <i class="fa-solid fa-graduation-cap text-sky-400 text-lg"></i>
+            </div>
+            <p class="text-slate-400 text-xs font-medium uppercase tracking-wider">Status</p>
+            <p class="text-white text-lg font-bold">Student</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Skills -->
+      <div id="skills">
+        <div class="mb-5">
+          <div class="section-divider-left"></div>
+          <h2 class="text-3xl md:text-4xl font-bold text-white mt-4">Tech <span class="gradient-text">Skills</span></h2>
+          <p class="text-slate-400 mt-2 text-sm">My tech stack</p>
+        </div>
+
+        <div class="grid grid-cols-4 gap-3">
+
+          <!-- HTML -->
+          <div class="skill-badge rounded-2xl p-3 flex flex-col items-center gap-2 cursor-default">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center bg-orange-500/10">
+              <i class="fa-brands fa-html5 text-orange-400 text-2xl"></i>
+            </div>
+            <div class="text-center">
+              <p class="text-white font-semibold text-xs">HTML5</p>
+              <p class="text-slate-500 text-xs mt-0.5">Markup</p>
+            </div>
+          </div>
+
+          <!-- CSS -->
+          <div class="skill-badge rounded-2xl p-3 flex flex-col items-center gap-2 cursor-default">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center bg-sky-500/10">
+              <i class="fa-brands fa-css3-alt text-sky-400 text-2xl"></i>
+            </div>
+            <div class="text-center">
+              <p class="text-white font-semibold text-xs">CSS3</p>
+              <p class="text-slate-500 text-xs mt-0.5">Styling</p>
+            </div>
+          </div>
+
+          <!-- JavaScript -->
+          <div class="skill-badge rounded-2xl p-3 flex flex-col items-center gap-2 cursor-default">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center bg-yellow-400/10">
+              <i class="fa-brands fa-js text-yellow-400 text-2xl"></i>
+            </div>
+            <div class="text-center">
+              <p class="text-white font-semibold text-xs">JavaScript</p>
+              <p class="text-slate-500 text-xs mt-0.5">Web</p>
+            </div>
+          </div>
+
+          <!-- Python -->
+          <div class="skill-badge rounded-2xl p-3 flex flex-col items-center gap-2 cursor-default">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center bg-blue-500/10">
+              <i class="fa-brands fa-python text-blue-400 text-2xl"></i>
+            </div>
+            <div class="text-center">
+              <p class="text-white font-semibold text-xs">Python</p>
+              <p class="text-slate-500 text-xs mt-0.5">AI / Script</p>
+            </div>
+          </div>
+
+          <!-- Git -->
+          <div class="skill-badge rounded-2xl p-3 flex flex-col items-center gap-2 cursor-default">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center bg-red-500/10">
+              <i class="fa-brands fa-git-alt text-red-400 text-2xl"></i>
+            </div>
+            <div class="text-center">
+              <p class="text-white font-semibold text-xs">Git</p>
+              <p class="text-slate-500 text-xs mt-0.5">Version Ctrl</p>
+            </div>
+          </div>
+
+          <!-- AI/ML -->
+          <div class="skill-badge rounded-2xl p-3 flex flex-col items-center gap-2 cursor-default">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center bg-violet-500/10">
+              <i class="fa-solid fa-microchip text-violet-400 text-2xl"></i>
+            </div>
+            <div class="text-center">
+              <p class="text-white font-semibold text-xs">AI / ML</p>
+              <p class="text-slate-500 text-xs mt-0.5">Machine Learning</p>
+            </div>
+          </div>
+
+          <!-- Linux -->
+          <div class="skill-badge rounded-2xl p-3 flex flex-col items-center gap-2 cursor-default">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center bg-slate-500/20">
+              <i class="fa-brands fa-linux text-slate-300 text-2xl"></i>
+            </div>
+            <div class="text-center">
+              <p class="text-white font-semibold text-xs">Linux</p>
+              <p class="text-slate-500 text-xs mt-0.5">OS</p>
+            </div>
+          </div>
+
+          <!-- GitHub -->
+          <div class="skill-badge rounded-2xl p-3 flex flex-col items-center gap-2 cursor-default">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center bg-slate-500/20">
+              <i class="fa-brands fa-github text-slate-300 text-2xl"></i>
+            </div>
+            <div class="text-center">
+              <p class="text-white font-semibold text-xs">GitHub</p>
+              <p class="text-slate-500 text-xs mt-0.5">Collab</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ===================== PROJECTS ===================== -->
+  <section id="projects" class="py-10 px-6 lg:px-12 max-w-7xl mx-auto">
+    <div class="reveal text-center mb-6">
+      <div class="section-divider"></div>
+      <h2 class="text-3xl md:text-4xl font-bold text-white mt-4">My <span class="gradient-text">Projects</span></h2>
+      <p class="text-slate-400 mt-3 text-sm">Things I've built</p>
+    </div>
+
+    <div class="reveal grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+
+      <!-- Project Card 1 -->
+      <article class="card-lift bg-slate-800/50 border border-slate-700/60 rounded-2xl p-4 flex flex-col gap-3 backdrop-blur-sm">
+        <div class="w-10 h-10 rounded-xl bg-violet-500/20 flex items-center justify-center">
+          <i class="fa-solid fa-robot text-violet-400 text-lg"></i>
+        </div>
+        <div class="flex-1">
+          <h3 class="text-white font-bold text-base mb-1.5">AI Chatbot</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            An interactive chatbot built with Python and a large language model API. Ask questions and get answers in natural language.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="tag-pill">Python</span>
+          <span class="tag-pill">LLM API</span>
+          <span class="tag-pill">CLI</span>
+        </div>
+        <div class="flex items-center gap-3 mt-1">
+          <a href="#" class="inline-flex items-center gap-1.5 text-slate-400 hover:text-white text-sm transition-colors">
+            <i class="fa-brands fa-github"></i> GitHub
+          </a>
+          <span class="text-slate-700">|</span>
+          <a href="#" class="inline-flex items-center gap-1.5 text-sky-400 hover:text-sky-300 text-sm transition-colors">
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i> Demo
+          </a>
+        </div>
+      </article>
+
+      <!-- Project Card 2 -->
+      <article class="card-lift bg-slate-800/50 border border-slate-700/60 rounded-2xl p-4 flex flex-col gap-3 backdrop-blur-sm">
+        <div class="w-10 h-10 rounded-xl bg-sky-500/20 flex items-center justify-center">
+          <i class="fa-solid fa-chart-line text-sky-400 text-lg"></i>
+        </div>
+        <div class="flex-1">
+          <h3 class="text-white font-bold text-base mb-1.5">Data Visualizer</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            A web dashboard for visually analyzing data. Upload a CSV file and instantly see it rendered as interactive charts.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="tag-pill">JavaScript</span>
+          <span class="tag-pill">Chart.js</span>
+          <span class="tag-pill">HTML/CSS</span>
+        </div>
+        <div class="flex items-center gap-3 mt-1">
+          <a href="#" class="inline-flex items-center gap-1.5 text-slate-400 hover:text-white text-sm transition-colors">
+            <i class="fa-brands fa-github"></i> GitHub
+          </a>
+          <span class="text-slate-700">|</span>
+          <a href="#" class="inline-flex items-center gap-1.5 text-sky-400 hover:text-sky-300 text-sm transition-colors">
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i> Demo
+          </a>
+        </div>
+      </article>
+
+      <!-- Project Card 3 -->
+      <article class="card-lift bg-slate-800/50 border border-slate-700/60 rounded-2xl p-4 flex flex-col gap-3 backdrop-blur-sm">
+        <div class="w-10 h-10 rounded-xl bg-emerald-500/20 flex items-center justify-center">
+          <i class="fa-solid fa-screwdriver-wrench text-emerald-400 text-lg"></i>
+        </div>
+        <div class="flex-1">
+          <h3 class="text-white font-bold text-base mb-1.5">Dev Toolbox</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            A collection of developer utilities: JSON formatter, Base64 encoder, color converter, and more in one place.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="tag-pill">HTML</span>
+          <span class="tag-pill">CSS</span>
+          <span class="tag-pill">JavaScript</span>
+        </div>
+        <div class="flex items-center gap-3 mt-1">
+          <a href="#" class="inline-flex items-center gap-1.5 text-slate-400 hover:text-white text-sm transition-colors">
+            <i class="fa-brands fa-github"></i> GitHub
+          </a>
+          <span class="text-slate-700">|</span>
+          <a href="#" class="inline-flex items-center gap-1.5 text-sky-400 hover:text-sky-300 text-sm transition-colors">
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i> Demo
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+
+  <!-- ===================== CONTACT ===================== -->
+  <section id="contact" class="py-10 px-6 lg:px-12 bg-slate-900/50">
+    <div class="max-w-3xl mx-auto text-center">
+      <div class="reveal">
+        <div class="section-divider"></div>
+        <h2 class="text-3xl md:text-4xl font-bold text-white mt-4">Get in <span class="gradient-text">Touch</span></h2>
+        <p class="text-slate-400 mt-3 text-sm mb-6">
+          Feel free to reach out anytime — I reply quickly by email.
+        </p>
+      </div>
+
+      <div class="reveal bg-slate-800/40 border border-slate-700/50 rounded-3xl p-6 backdrop-blur-sm">
+        <h3 class="text-xl font-bold text-white mb-2">Reach me by email</h3>
+        <p class="text-slate-400 text-sm mb-6">New opportunities, collaborations, or just a hello — all welcome!</p>
+
+        <!-- Email display -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-6">
+          <a href="mailto:galahex@gmail.com"
+             class="group inline-flex items-center gap-3 bg-slate-700/50 hover:bg-violet-500/10 border border-slate-600 hover:border-violet-500/50 rounded-2xl px-6 py-3.5 transition-all duration-200">
+            <i class="fa-regular fa-envelope text-violet-400"></i>
+            <span class="text-white font-medium">galahex@gmail.com</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-slate-500 group-hover:text-violet-400 text-xs transition-colors"></i>
+          </a>
+
+          <button id="copy-btn"
+                  onclick="copyEmail()"
+                  class="inline-flex items-center gap-2 bg-slate-700/50 hover:bg-sky-500/10 border border-slate-600 hover:border-sky-500/50 text-slate-300 hover:text-sky-400 rounded-2xl px-5 py-3.5 text-sm font-medium transition-all duration-200">
+            <i class="fa-regular fa-copy"></i>
+            <span id="copy-text">Copy</span>
+          </button>
+        </div>
+
+        <!-- Copy feedback -->
+        <div id="copy-feedback" class="text-emerald-400 text-sm opacity-0 h-5">
+          <i class="fa-solid fa-check mr-1"></i>Email copied to clipboard!
+        </div>
+
+        <!-- Social hint -->
+        <p class="text-slate-600 text-xs mt-4">Usually replies within 24 hours.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="py-4 px-6 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-slate-600 text-sm">
+        &copy; 2026 <span class="gradient-text font-semibold">Galahex</span>. All rights reserved.
+      </p>
+      <p class="text-slate-700 text-xs">
+        Built with <span class="text-violet-500">Tailwind CSS</span> &amp; <span class="text-sky-500">Vanilla JS</span>
+      </p>
+    </div>
+  </footer>
+
+
+  <!-- ===================== JAVASCRIPT ===================== -->
+  <script>
+    // ── Typing animation ──────────────────────────────────────────────────────
+    (function () {
+      const target = document.getElementById('typing-name');
+      const text = 'Galahex';
+      let i = 0;
+      const delay = 120;
+
+      function typeNext() {
+        if (i < text.length) {
+          target.textContent += text[i++];
+          setTimeout(typeNext, delay + (Math.random() * 40 - 20));
+        } else {
+          // Hide cursor after a pause
+          setTimeout(() => {
+            const cursor = document.getElementById('typing-cursor');
+            if (cursor) cursor.style.display = 'none';
+          }, 2000);
+        }
+      }
+
+      // Start after short delay so page feels loaded
+      setTimeout(typeNext, 400);
+    })();
+
+
+    // ── Navbar scroll effect ──────────────────────────────────────────────────
+    const navbar = document.getElementById('navbar');
+    function updateNavbar() {
+      if (window.scrollY > 20) {
+        navbar.classList.add('bg-slate-900/80', 'backdrop-blur-md', 'border-b', 'border-slate-800/50', 'shadow-xl');
+      } else {
+        navbar.classList.remove('bg-slate-900/80', 'backdrop-blur-md', 'border-b', 'border-slate-800/50', 'shadow-xl');
+      }
+    }
+    window.addEventListener('scroll', updateNavbar, { passive: true });
+    updateNavbar();
+
+
+    // ── Hamburger menu ────────────────────────────────────────────────────────
+    const hamburger = document.getElementById('hamburger');
+    const hamburgerIcon = document.getElementById('hamburger-icon');
+    const mobileMenu = document.getElementById('mobile-menu');
+    let menuOpen = false;
+
+    hamburger.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      mobileMenu.classList.toggle('open', menuOpen);
+      hamburgerIcon.className = menuOpen
+        ? 'fa-solid fa-xmark text-xl'
+        : 'fa-solid fa-bars text-xl';
+    });
+
+    // Close on link click
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        menuOpen = false;
+        mobileMenu.classList.remove('open');
+        hamburgerIcon.className = 'fa-solid fa-bars text-xl';
+      });
+    });
+
+
+    // ── Smooth scroll for all anchor links ───────────────────────────────────
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+
+    // ── Scroll reveal (IntersectionObserver) ─────────────────────────────────
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(el => revealObserver.observe(el));
+
+
+    // ── Email copy ────────────────────────────────────────────────────────────
+    function copyEmail() {
+      const email = 'galahex@gmail.com';
+      navigator.clipboard.writeText(email).then(() => {
+        const feedback = document.getElementById('copy-feedback');
+        const copyText = document.getElementById('copy-text');
+        copyText.textContent = 'Copied!';
+        feedback.style.opacity = '1';
+        setTimeout(() => {
+          feedback.style.opacity = '0';
+          copyText.textContent = 'Copy';
+        }, 2500);
+      }).catch(() => {
+        // Fallback for non-https
+        const el = document.createElement('textarea');
+        el.value = email;
+        el.style.position = 'fixed';
+        el.style.opacity = '0';
+        document.body.appendChild(el);
+        el.select();
+        document.execCommand('copy');
+        document.body.removeChild(el);
+
+        const feedback = document.getElementById('copy-feedback');
+        const copyText = document.getElementById('copy-text');
+        copyText.textContent = 'Copied!';
+        feedback.style.opacity = '1';
+        setTimeout(() => {
+          feedback.style.opacity = '0';
+          copyText.textContent = 'Copy';
+        }, 2500);
+      });
+    }
+
+    // Expose to global scope for onclick
+    window.copyEmail = copyEmail;
+  </script>
+
+</body>
+</html>
